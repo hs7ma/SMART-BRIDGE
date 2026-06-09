@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الجسر الذكي - لوحة التحكم</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 7h10v2H7V7zm0 4h7v2H7v-4z"/></svg>
+      </div>
+      <span class="brand-text">الجسر الذكي</span>
+    </div>
+    <div class="sidebar-status">
+      <span class="conn-dot" id="connDot"></span>
+      <span id="connText">غير متصل</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li class="nav-item active"><a href="#" class="nav-link"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>لوحة التحكم</a></li>
+      <li class="nav-item"><a href="#" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>سجل التنبيهات</a></li>
+    </ul>
+  </nav>
+
+  <div class="main-content">
+    <header class="top-bar">
+      <h1>نظرة عامة</h1>
+      <div class="top-bar-info">الجسر الذكي</div>
+    </header>
+
+    <div class="dashboard">
+      <!-- Hero Status Card -->
+      <div class="hero-card">
+        <div class="hero-visual">
+          <div class="bridge-icon" id="bridgeIcon">
+            <svg viewBox="0 0 64 64" class="bridge-svg">
+              <path class="bridge-path" d="M8 52 L8 32 Q32 12 56 32 L56 52" fill="none" stroke-width="3" stroke-linecap="round"/>
+              <path class="bridge-path" d="M8 40 L56 40" fill="none" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+              <path class="bridge-path" d="M8 48 L56 48" fill="none" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+              <circle class="bridge-dot" cx="32" cy="32" r="4" fill="none" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="hero-status">
+            <span class="status-pill open" id="bridgeStatus">
+              <span class="status-dot"></span>
+              مفتوح
+            </span>
+          </div>
+        </div>
+        <div class="hero-sensors">
+          <div class="sensor-chip">
+            <span class="sensor-dot" id="irEntryDot"></span>
+            <span class="sensor-label">حساس الدخول</span>
+          </div>
+          <div class="sensor-chip">
+            <span class="sensor-dot" id="irExitDot"></span>
+            <span class="sensor-label">حساس الخروج</span>
+          </div>
+          <div class="sensor-alert" id="crowdedBadge">
+            <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+            <span>ازدحام - الجسر مغلق تلقائياً</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Cards -->
+      <div class="cards-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1z"/></svg>
+            </div>
+            <span class="stat-title">مستوى الإضاءة</span>
+          </div>
+          <div class="stat-value" id="lightValue">0</div>
+          <div class="light-track">
+            <div class="light-fill" id="lightBar"></div>
+          </div>
+          <div class="light-labels">
+            <span>مظلم</span>
+            <span>ساطع</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon accent">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            </div>
+            <span class="stat-title">حساس الاهتزاز</span>
+          </div>
+          <div class="vib-box" id="vibBox">
+            <div class="vib-circle" id="vibIcon">
+              <svg viewBox="0 0 24 24" id="vibSvg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div class="vib-text">
+              <span class="vib-state" id="vibText">طبيعي</span>
+              <span class="vib-desc" id="vibSub">لا يوجد اهتزاز مكتشف</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="control-header">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M12.5 2C6.5 2 2 6.5 2 12.5S6.5 23 12.5 23 23 18.5 23 12.5 18.5 2 12.5 2zm0 19c-5 0-9-4-9-9s4-9 9-9 9 4 9 9-4 9-9 9zm-2.2-4.7L7.5 13.5l-1.2 1.2 4 4 7.5-7.5-1.2-1.2-6.3 6.3z"/></svg>
+            </div>
+            <span class="stat-title">التحكم بالجسر</span>
+          </div>
+          <div class="control-buttons">
+            <button class="pill-btn active" id="btnAuto" onclick="setMode('auto')">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              وضع تلقائي
+            </button>
+            <button class="pill-btn" id="btnOpen" onclick="setMode('open')">
+              <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+              فتح
+            </button>
+            <button class="pill-btn" id="btnClose" onclick="setMode('close')">
+              <svg viewBox="0 0 24 24"><path d="M12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81l5-4.5M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+              إغلاق
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts Section -->
+      <div class="alerts-section">
+        <div class="alerts-header">
+          <div class="stat-icon red">
+            <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          </div>
+          <h3>سجل التنبيهات</h3>
+        </div>
+        <div class="alerts-list" id="alertsList">
+          <div class="alerts-empty" id="emptyAlerts">لا توجد تنبيهات بعد</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
